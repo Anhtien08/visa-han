@@ -102,7 +102,6 @@ export const HOTLINE_TEL = 'tel:+84911909686';
 export const HOTLINE_SECONDARY_DISPLAY = '0967.686.101';
 export const HOTLINE_SECONDARY_TEL = 'tel:+84967686101';
 export const ZALO_URL = 'https://zalo.me/0911909686';
-export const WEBSITE_URL = 'https://visa5s.com.vn';
 export const CONTACT_EMAIL = 'info@visa5s.com.vn';
 export const TAX_REGISTRATION_NOTE =
   'Mã số thuế: 0313867506 do Sở Kế hoạch và Đầu tư Thành phố Hồ Chí Minh cấp lần đầu vào ngày 17/06/2016';

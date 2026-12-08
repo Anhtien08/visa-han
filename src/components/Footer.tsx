@@ -7,7 +7,6 @@ import {
   OFFICE_LOCATIONS,
   pushGtmEvent,
   TAX_REGISTRATION_NOTE,
-  WEBSITE_URL,
 } from '../data/visaData';
 
 export function Footer() {
@@ -17,19 +16,13 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-start">
           {/* Brand & Legal Info */}
           <div className="md:col-span-5 flex flex-col gap-gutter-sm">
-            <a
-              href={WEBSITE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Truy cập trang chủ Visa5S (visa5s.com.vn)"
-              className="inline-block bg-white rounded-md px-3 py-1.5 w-fit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
+            <div className="inline-block bg-white rounded-md px-3 py-1.5 w-fit">
               <img
                 src="/assets/aistudio/visa5s-logo.png"
                 alt="Visa5S - Hãy đến nơi nào bạn muốn"
                 className="h-9 w-auto object-contain"
               />
-            </a>
+            </div>
             <p className="font-body text-body-sm font-semibold text-light-on-primary">
               ASIA BLUE SKY INVESTMENT CONSULTANCY COMPANY LIMITED
             </p>

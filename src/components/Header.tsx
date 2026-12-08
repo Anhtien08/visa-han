@@ -4,7 +4,6 @@ import {
   HOTLINE_TEL,
   NAV_ITEMS,
   pushGtmEvent,
-  WEBSITE_URL,
 } from '../data/visaData';
 
 export function Header() {
@@ -19,10 +18,7 @@ export function Header() {
       {/* Desktop Header */}
       <div className="hidden md:flex max-w-6xl mx-auto px-gutter-lg py-3 items-center justify-between gap-gutter-md lg:gap-gutter-lg">
         <a
-          href={WEBSITE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Truy cập trang chủ Visa5S (visa5s.com.vn)"
+          href="#top"
           className="flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-md"
         >
           <img
@@ -67,13 +63,7 @@ export function Header() {
 
       {/* Mobile Header */}
       <div className="flex md:hidden px-page-margin py-2.5 items-center justify-between gap-gutter-sm">
-        <a
-          href={WEBSITE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Truy cập trang chủ Visa5S (visa5s.com.vn)"
-          className="flex items-center shrink-0"
-        >
+        <a href="#top" className="flex items-center shrink-0">
           <img
             src="/assets/aistudio/visa5s-logo.png"
             alt="Visa5S - Hãy đến nơi nào bạn muốn"
