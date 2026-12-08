@@ -58,8 +58,13 @@ export function HeroSection() {
             </div>
           </div>
 
-          <h1 className="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
-            Dịch Vụ Visa Hàn Quốc Trọn Gói – Nhanh Chóng – Uy Tín
+          <h1 className="font-display font-bold tracking-tight leading-[1.25] text-[clamp(1.05rem,4.3vw,2rem)] lg:text-[28px] xl:text-[33px] text-light-on-surface">
+            <span className="block whitespace-nowrap">
+              Dịch Vụ Visa Hàn Quốc
+            </span>
+            <span className="block whitespace-nowrap">
+              Trọn Gói – Nhanh Chóng – Uy Tín
+            </span>
           </h1>
 
           <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
