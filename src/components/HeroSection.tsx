@@ -59,7 +59,7 @@ export function HeroSection() {
           </div>
 
           <h1 className="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
-            Dịch vụ Visa Hàn Quốc trọn gói – nhanh – uy tín
+            Dịch Vụ Visa Hàn Quốc Trọn Gói – Nhanh Chóng – Uy Tín
           </h1>
 
           <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
