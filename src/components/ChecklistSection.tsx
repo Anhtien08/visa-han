@@ -2,6 +2,8 @@ import { useState } from 'react';
 import {
   CHECKLIST_TABS,
   CLIENT_PREPARES,
+  KOREA_VISA_PORTAL_URL,
+  KVAC_HCM_URL,
   VISA5S_HANDLES,
   VisaNeed,
   VisaTabKey,
@@ -20,16 +22,16 @@ export function ChecklistSection({ onSelectNeed }: ChecklistSectionProps) {
   return (
     <section id="ho-so" className="px-page-margin md:px-0 py-section bg-light-surface">
       <div className="max-w-6xl mx-auto md:px-gutter-lg flex flex-col gap-gutter-xl">
-        {/* Part A: Visa5S lo gì, bạn chuẩn bị gì */}
+        {/* Part A: Scope of Advisory & Self-Preparation */}
         <div className="flex flex-col gap-gutter-sm max-w-3xl">
           <p className="font-mono text-mono-sm text-light-primary">
-            04 · Phân chia trách nhiệm & danh mục hồ sơ
+            04 · Phạm vi tư vấn & checklist tham khảo
           </p>
           <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
-            Làm visa Hàn tại Visa5S: Visa5S lo gì, bạn chuẩn bị gì?
+            Phạm vi tư vấn của Visa5S và checklist giấy tờ tham khảo
           </h2>
           <p className="font-body text-body-md md:text-body-lg text-light-on-surface-variant text-pretty">
-            Bạn chuẩn bị 4 nhóm giấy tờ: cá nhân, công việc, tài chính và thông tin chuyến đi. Visa5S lo phần còn lại, từ rà hồ sơ, điền đơn, lịch trình, đặt phòng đến nộp hồ sơ và nhận kết quả.
+            Visa5S cung cấp checklist tham khảo, rà soát hồ sơ bạn chuẩn bị và góp ý chỉnh sửa trước khi bạn tự nộp qua kênh chính thức. Danh mục dưới đây mang tính tham khảo, bạn cần đối chiếu với hướng dẫn chính thức của nơi tiếp nhận.
           </p>
         </div>
 
@@ -43,7 +45,7 @@ export function ChecklistSection({ onSelectNeed }: ChecklistSectionProps) {
                 task_alt
               </span>
               <h3 className="font-headline text-title-lg text-light-primary">
-                Visa5S lo
+                Visa5S tư vấn & rà soát
               </h3>
             </header>
             <ul className="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant list-disc pl-5">
@@ -62,7 +64,7 @@ export function ChecklistSection({ onSelectNeed }: ChecklistSectionProps) {
                 folder_open
               </span>
               <h3 className="font-headline text-title-lg text-light-on-surface">
-                Bạn chuẩn bị
+                Khách hàng chuẩn bị & tự nộp
               </h3>
             </header>
             <ul className="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant list-disc pl-5">
@@ -73,21 +75,21 @@ export function ChecklistSection({ onSelectNeed }: ChecklistSectionProps) {
           </article>
         </div>
 
-        {/* Part B: Detailed Document Checklist by Visa Type */}
+        {/* Part B: Reference Document Checklist by Visa Type */}
         <div className="p-gutter-lg md:p-gutter-xl rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-lg">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
             <div>
               <h3 className="font-headline text-title-lg md:text-headline-md text-light-on-surface">
-                Hồ sơ xin visa Hàn Quốc
+                Checklist hồ sơ tham khảo theo diện
               </h3>
               <p className="font-body text-body-sm text-light-on-surface-variant mt-1">
-                Chọn mục đích chuyến đi để xem danh mục giấy tờ chi tiết theo quy định tiếp nhận.
+                Chỉ mang tính tham khảo — vui lòng đối chiếu với hướng dẫn chính thức của nơi tiếp nhận trước khi nộp.
               </p>
             </div>
 
             <div
               role="tablist"
-              aria-label="Hồ sơ theo loại visa"
+              aria-label="Checklist tham khảo theo loại visa"
               className="inline-flex items-center gap-1 p-1 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant w-fit"
             >
               {CHECKLIST_TABS.map((tab) => {
@@ -135,7 +137,7 @@ export function ChecklistSection({ onSelectNeed }: ChecklistSectionProps) {
                     {cat.subgroups.map((sg) => (
                       <div key={sg.role} className="flex flex-col gap-1">
                         <p className="font-label text-label-md text-light-on-surface">
-                          Nếu là {sg.role.toLowerCase()}:
+                          {sg.role}:
                         </p>
                         <ul className="flex flex-col gap-1 font-body text-body-sm text-light-on-surface-variant list-disc pl-5">
                           {sg.bullets.map((b) => (
@@ -150,15 +152,39 @@ export function ChecklistSection({ onSelectNeed }: ChecklistSectionProps) {
             ))}
           </div>
 
-          {currentTab.regionalNote && (
-            <p className="font-body text-body-sm md:text-body-md text-light-on-surface bg-light-surface-container-lowest p-gutter-md rounded-lg border border-light-outline-variant">
-              <strong>Lưu ý theo khu vực nộp hồ sơ:</strong> {currentTab.regionalNote}
+          <div className="font-body text-body-sm md:text-body-md text-light-on-surface bg-light-surface-container-lowest p-gutter-md rounded-lg border border-light-outline-variant flex flex-col gap-gutter-xs">
+            <p className="text-pretty">
+              <strong>Lưu ý đối chiếu:</strong> {currentTab.referenceNote}
             </p>
-          )}
+            <div className="flex flex-wrap items-center gap-gutter-md">
+              <a
+                href={KOREA_VISA_PORTAL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-label text-label-md text-light-primary underline underline-offset-4 whitespace-nowrap"
+              >
+                <span>Tra cứu visa.go.kr</span>
+                <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                  open_in_new
+                </span>
+              </a>
+              <a
+                href={KVAC_HCM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-label text-label-md text-light-primary underline underline-offset-4 whitespace-nowrap"
+              >
+                <span>Tra cứu visaforkorea-hc.com</span>
+                <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                  open_in_new
+                </span>
+              </a>
+            </div>
+          </div>
 
           <div className="flex flex-wrap items-center justify-between gap-gutter-md">
             <p className="font-body text-body-sm text-light-on-surface-variant">
-              Cần checklist riêng theo nghề nghiệp và tỉnh/thành hộ khẩu của bạn?
+              Cần tư vấn rà soát checklist tham khảo theo tình huống công việc và cư trú của bạn?
             </p>
             <button
               type="button"
@@ -166,7 +192,7 @@ export function ChecklistSection({ onSelectNeed }: ChecklistSectionProps) {
               className="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-light-secondary text-light-on-secondary hover:bg-light-secondary-container transition-colors duration-state-change cursor-pointer whitespace-nowrap"
             >
               <span className="font-label text-label-lg">
-                Nhận checklist theo trường hợp của tôi
+                Nhận checklist theo nhu cầu
               </span>
             </button>
           </div>

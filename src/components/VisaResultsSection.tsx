@@ -264,7 +264,6 @@ export function VisaResultsSection() {
         onFocusCapture={() => setIsHovered(true)}
         onBlurCapture={() => setIsHovered(false)}
       >
-        {/* Subtle side gradients on wider screens */}
         <div
           aria-hidden="true"
           className="hidden md:block pointer-events-none absolute inset-y-0 left-0 w-16 z-10 bg-gradient-to-r from-light-surface-container-lowest to-transparent"

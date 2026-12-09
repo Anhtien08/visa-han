@@ -1,5 +1,12 @@
 import { useState } from 'react';
-import { HERO_IMAGE, HERO_TRUST_POINTS, KVAC_NOTICE } from '../data/visaData';
+import {
+  HERO_IMAGE,
+  HERO_TRUST_POINTS,
+  HOTLINE_DISPLAY,
+  HOTLINE_TEL,
+  KVAC_NOTICE,
+  pushGtmEvent,
+} from '../data/visaData';
 
 export function HeroSection() {
   const [imageError, setImageError] = useState(false);
@@ -18,7 +25,7 @@ export function HeroSection() {
             </a>
             <span aria-hidden="true">/</span>
             <a href="#gia" className="hover:text-light-primary">
-              Dịch vụ visa
+              Tư vấn hồ sơ
             </a>
             <span aria-hidden="true">/</span>
             <span className="text-light-on-surface font-medium">
@@ -26,17 +33,17 @@ export function HeroSection() {
             </span>
           </nav>
 
-          {/* Official LSQ / KVAC Notice */}
+          {/* Official KVAC Notice Listing */}
           <div className="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
             <div className="flex items-start gap-gutter-sm">
               <span
                 className="material-symbols-outlined text-light-primary text-title-md shrink-0 mt-0.5"
                 aria-hidden="true"
               >
-                verified
+                info
               </span>
               <p className="font-body text-body-sm md:text-body-md text-light-on-surface text-pretty">
-                {KVAC_NOTICE.summary}
+                Visa5S (ASIA BLUE SKY INVESTMENT CONSULTANCY COMPANY LIMITED · MST 0313867506) là đơn vị được ủy thác của KVAC, có tên tại mục số 5 trong danh sách công ty du lịch đính kèm thông báo của KVAC TP.HCM.
               </p>
             </div>
             <div className="pl-7 flex flex-col gap-gutter-xs">
@@ -52,26 +59,18 @@ export function HeroSection() {
                   open_in_new
                 </span>
               </a>
-              <p className="font-mono text-mono-sm text-light-on-surface-variant break-words">
-                {KVAC_NOTICE.legalMeta}
-              </p>
             </div>
           </div>
 
-          <h1 className="font-display font-bold tracking-tight leading-[1.25] text-[clamp(1.05rem,4.3vw,2rem)] lg:text-[28px] xl:text-[33px] text-light-on-surface">
-            <span className="block whitespace-nowrap">
-              Dịch Vụ Visa Hàn Quốc
-            </span>
-            <span className="block whitespace-nowrap">
-              Trọn Gói – Nhanh Chóng – Uy Tín
-            </span>
+          <h1 className="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+            Tư vấn hồ sơ visa Hàn Quốc theo từng diện
           </h1>
 
           <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
-            Visa5S hỗ trợ từ chuẩn bị hồ sơ, dịch thuật đến nộp và nhận visa. Có gói nhanh và gói tiêu chuẩn linh hoạt theo lịch bay. Giá trọn gói đã gồm lệ phí lãnh sự, dịch thuật, phí dịch vụ và VAT – minh bạch chi phí, tư vấn tận tâm.
+            Visa5S hướng dẫn chuẩn bị giấy tờ cho chuyến đi du lịch, công tác hoặc thăm thân. Chuyên viên rà soát hồ sơ theo tình huống của bạn, chỉ rõ giấy tờ cần bổ sung và hướng dẫn tra cứu yêu cầu cho diện visa một lần, 5 năm hoặc 10 năm.
           </p>
 
-          {/* Trust highlights */}
+          {/* Advisory highlights */}
           <ul className="flex flex-col gap-1.5">
             {HERO_TRUST_POINTS.map((point) => (
               <li
@@ -94,14 +93,21 @@ export function HeroSection() {
               href="#tu-van"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg sm:px-gutter-xl py-3.5 rounded-full bg-light-secondary text-light-on-secondary hover:bg-light-secondary-container transition-colors duration-state-change ease-state-change whitespace-nowrap"
             >
-              <span className="font-label text-label-lg">Nhận tư vấn hồ sơ</span>
+              <span className="font-label text-label-lg">
+                Nhận checklist hồ sơ
+              </span>
             </a>
             <a
-              href="#gia"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg sm:px-gutter-xl py-3.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change whitespace-nowrap"
+              href={HOTLINE_TEL}
+              onClick={() => pushGtmEvent('phone_click', { channel: 'hotline' })}
+              data-track="phone_click"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-xs px-gutter-lg sm:px-gutter-xl py-3.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change whitespace-nowrap"
             >
-              <span className="font-label text-label-lg">
-                Xem bảng giá cập nhật
+              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                call
+              </span>
+              <span className="font-label text-label-lg tabular-nums">
+                Gọi tư vấn {HOTLINE_DISPLAY}
               </span>
             </a>
           </div>
@@ -115,11 +121,11 @@ export function HeroSection() {
               className="w-full aspect-video lg:aspect-[4/3] rounded-lg lg:rounded-xl border border-light-outline-variant bg-gradient-to-br from-light-primary to-light-primary-container text-light-on-primary flex flex-col items-center justify-center gap-gutter-sm p-gutter-lg text-center"
             >
               <span className="material-symbols-outlined text-[40px]" aria-hidden="true">
-                flight_takeoff
+                fact_check
               </span>
-              <span className="font-headline text-title-md">Seoul, Hàn Quốc</span>
+              <span className="font-headline text-title-md">Tư vấn & rà soát hồ sơ Visa5S</span>
               <span className="font-body text-body-sm text-light-on-primary/80 max-w-xs">
-                Hỗ trợ chuẩn bị hồ sơ du lịch, công tác, thăm thân và visa 5 năm / 10 năm
+                Cung cấp checklist tham khảo và hướng dẫn chuẩn bị giấy tờ diện du lịch, công tác, thăm thân, một lần, 5 năm hoặc 10 năm
               </span>
             </div>
           ) : (

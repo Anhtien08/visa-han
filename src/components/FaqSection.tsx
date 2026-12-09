@@ -3,7 +3,7 @@ import { FAQ_ITEMS } from '../data/visaData';
 
 export function FaqSection() {
   const [openIds, setOpenIds] = useState<Record<string, boolean>>({
-    'faq-office': true,
+    'faq-fee': true,
   });
 
   const toggleItem = (id: string) => {

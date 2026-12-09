@@ -2,8 +2,10 @@ import { FormEvent, useEffect, useState } from 'react';
 import {
   HOTLINE_DISPLAY,
   HOTLINE_TEL,
+  PUBLIC_LEGAL_DISCLOSURE,
   pushGtmEvent,
   VisaNeed,
+  ZALO_URL,
 } from '../data/visaData';
 
 interface ConsultationFormProps {
@@ -50,6 +52,10 @@ export function ConsultationForm({
 
   const handlePhoneClick = () => {
     pushGtmEvent('phone_click', { channel: 'hotline' });
+  };
+
+  const handleZaloClick = () => {
+    pushGtmEvent('zalo_click', { channel: 'form_zalo' });
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -144,10 +150,10 @@ export function ConsultationForm({
               09 · Đăng ký tư vấn 1-1
             </p>
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
-              Nhận tư vấn hồ sơ & báo giá visa Hàn Quốc
+              Nhận checklist và tư vấn hồ sơ visa Hàn Quốc
             </h2>
-            <p className="font-body text-body-sm md:text-body-md text-light-on-surface-variant">
-              Chuyên viên sẽ gọi lại xác nhận phương án và chi phí trọn gói. Bạn chưa cần gửi hộ chiếu, căn cước hay sao kê ở bước này.
+            <p className="font-body text-body-sm md:text-body-md text-light-on-surface-variant text-pretty">
+              Chuyên viên sẽ liên hệ để trao đổi nhu cầu và báo phí tư vấn. Bạn chưa cần gửi hộ chiếu, căn cước hoặc sao kê ở bước này.
             </p>
           </div>
 
@@ -252,7 +258,7 @@ export function ConsultationForm({
 
             <label className="flex flex-col gap-gutter-xs">
               <span className="font-label text-label-md text-light-on-surface">
-                Khu vực nộp hồ sơ (tùy chọn)
+                Khu vực dự kiến nộp hồ sơ (tùy chọn)
               </span>
               <select
                 id="field-region"
@@ -262,9 +268,9 @@ export function ConsultationForm({
                 className="w-full px-gutter-md py-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none"
               >
                 <option value="">Chọn khu vực (Hà Nội / Đà Nẵng / TP.HCM)</option>
-                <option value="Miền Bắc">Miền Bắc (nộp tại Hà Nội)</option>
-                <option value="Miền Trung">Miền Trung (nộp tại Đà Nẵng)</option>
-                <option value="Miền Nam">Miền Nam (nộp tại TP.HCM)</option>
+                <option value="Miền Bắc">Miền Bắc (khu vực Hà Nội)</option>
+                <option value="Miền Trung">Miền Trung (khu vực Đà Nẵng)</option>
+                <option value="Miền Nam">Miền Nam (khu vực TP.HCM)</option>
               </select>
             </label>
 
@@ -299,7 +305,7 @@ export function ConsultationForm({
 
             <label className="flex flex-col gap-gutter-xs md:col-span-2">
               <span className="font-label text-label-md text-light-on-surface">
-                Ghi chú tình huống hoặc gói quan tâm (tùy chọn)
+                Ghi chú tình huống hồ sơ (tùy chọn)
               </span>
               <textarea
                 id="field-note"
@@ -307,7 +313,7 @@ export function ConsultationForm({
                 rows={3}
                 value={prefilledNote}
                 onChange={(e) => onNoteChange(e.target.value)}
-                placeholder="Ví dụ: Làm tự do, từng nộp hồ sơ trước đây hoặc cần gói xử lý 6 ngày làm việc..."
+                placeholder="Ví dụ: Làm tự do, từng nộp hồ sơ trước đây hoặc cần góp ý checklist theo nghề nghiệp..."
                 className="w-full px-gutter-md py-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none"
               />
             </label>
@@ -318,7 +324,7 @@ export function ConsultationForm({
                 className="md:col-span-2 p-gutter-md rounded-md bg-success-container text-on-success-container font-body text-body-md"
                 role="status"
               >
-                Visa5S đã tiếp nhận yêu cầu tư vấn của bạn. Tư vấn viên sẽ liên hệ lại theo số điện thoại đã đăng ký.
+                Visa5S đã tiếp nhận yêu cầu tư vấn của bạn. Chuyên viên sẽ liên hệ để trao đổi nhu cầu, gửi checklist tham khảo và báo phí tư vấn riêng.
                 {referenceCode ? (
                   <span className="block mt-1 font-mono text-mono-sm tabular-nums">
                     Mã tiếp nhận: {referenceCode}
@@ -370,6 +376,16 @@ export function ConsultationForm({
                   </span>
                   <span className="tabular-nums">Gọi {HOTLINE_DISPLAY}</span>
                 </a>
+                <a
+                  href={ZALO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={handleZaloClick}
+                  data-track="zalo_click"
+                  className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-primary hover:bg-light-surface-container font-label text-label-md whitespace-nowrap"
+                >
+                  <span>Chat Zalo</span>
+                </a>
               </div>
             </div>
           </form>
@@ -380,7 +396,7 @@ export function ConsultationForm({
             className="md:hidden pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-sm"
           >
             <p className="font-body text-body-sm text-light-on-surface-variant">
-              Cần trao đổi nhanh? Bạn có thể liên hệ trực tiếp qua hotline:
+              Cần trao đổi nhanh? Bạn có thể liên hệ trực tiếp qua hotline hoặc Zalo:
             </p>
             <div className="flex flex-wrap gap-gutter-sm">
               <a
@@ -394,8 +410,22 @@ export function ConsultationForm({
                 </span>
                 <span className="tabular-nums">Gọi {HOTLINE_DISPLAY}</span>
               </a>
+              <a
+                href={ZALO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleZaloClick}
+                data-track="zalo_click"
+                className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-primary font-label text-label-md whitespace-nowrap"
+              >
+                <span>Chat Zalo</span>
+              </a>
             </div>
           </div>
+
+          <p className="font-body text-body-sm text-light-on-surface-variant bg-light-surface-container-low p-gutter-md rounded-lg border border-light-outline-variant text-pretty">
+            {PUBLIC_LEGAL_DISCLOSURE}
+          </p>
         </div>
       </div>
     </section>

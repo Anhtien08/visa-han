@@ -1,4 +1,4 @@
-import { PROCESS_STEPS } from '../data/visaData';
+import { PROCESS_STEPS, PUBLIC_LEGAL_DISCLOSURE } from '../data/visaData';
 
 export function ProcessSection() {
   return (
@@ -12,7 +12,7 @@ export function ProcessSection() {
             05 · Quy trình 4 bước
           </p>
           <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
-            Quy trình làm visa Hàn Quốc tại Visa5S: 4 bước
+            Quy trình tư vấn hồ sơ tại Visa5S: 4 bước
           </h2>
         </div>
 
@@ -38,7 +38,7 @@ export function ProcessSection() {
         </ol>
 
         <p className="font-body text-body-sm md:text-body-md text-light-on-surface-variant p-gutter-md rounded-lg bg-light-surface-container border border-light-outline-variant text-pretty">
-          Visa5S là đơn vị tư vấn và hỗ trợ hồ sơ độc lập, là đại lý chính thức được LSQ Hàn Quốc ủy thác. Quyết định cấp visa và thời gian xét duyệt cuối cùng thuộc cơ quan có thẩm quyền.
+          {PUBLIC_LEGAL_DISCLOSURE} Khách hàng trực tiếp nộp hồ sơ và theo dõi kết quả qua kênh tiếp nhận chính thức.
         </p>
       </div>
     </section>

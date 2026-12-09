@@ -1,4 +1,4 @@
-import { WHY_CHOOSE_ITEMS } from '../data/visaData';
+import { PUBLIC_LEGAL_DISCLOSURE, WHY_CHOOSE_ITEMS } from '../data/visaData';
 
 export function WhyChooseSection() {
   return (
@@ -6,10 +6,10 @@ export function WhyChooseSection() {
       <div className="max-w-6xl mx-auto md:px-gutter-lg flex flex-col gap-gutter-lg md:gap-gutter-xl">
         <div className="flex flex-col gap-gutter-sm max-w-3xl">
           <p className="font-mono text-mono-sm text-light-primary">
-            07 · Giá trị & cam kết minh bạch
+            07 · Nguyên tắc tư vấn
           </p>
           <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
-            Vì sao chọn Visa5S làm visa Hàn Quốc?
+            Cách Visa5S đồng hành rà soát hồ sơ cùng bạn
           </h2>
         </div>
 
@@ -36,7 +36,7 @@ export function WhyChooseSection() {
         </div>
 
         <p className="font-body text-body-md text-light-on-surface bg-light-surface-container-lowest p-gutter-md rounded-lg border border-light-outline-variant text-pretty">
-          <strong>Cam kết minh bạch:</strong> Visa5S không nhận dịch vụ “bao đậu”. Nếu hồ sơ chưa phù hợp ở thời điểm hiện tại, chuyên viên sẽ trao đổi thẳng thắn trước khi bạn quyết định.
+          <strong>Cam kết minh bạch:</strong> {PUBLIC_LEGAL_DISCLOSURE} Visa5S không cam kết kết quả và không nhận dịch vụ bảo đảm đậu.
         </p>
       </div>
     </section>

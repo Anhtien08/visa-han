@@ -1,12 +1,18 @@
 import {
+  COMPANY_KVAC_LISTING_NOTE,
   CONTACT_EMAIL,
   HOTLINE_DISPLAY,
   HOTLINE_SECONDARY_DISPLAY,
   HOTLINE_SECONDARY_TEL,
   HOTLINE_TEL,
+  KOREA_VISA_PORTAL_URL,
+  KVAC_HCM_URL,
+  KVAC_ORIGINAL_NOTICE_URL,
   OFFICE_LOCATIONS,
+  PUBLIC_LEGAL_DISCLOSURE,
   pushGtmEvent,
   TAX_REGISTRATION_NOTE,
+  ZALO_URL,
 } from '../data/visaData';
 
 export function Footer() {
@@ -29,12 +35,23 @@ export function Footer() {
             <p className="font-body text-body-sm text-light-on-primary/90">
               {TAX_REGISTRATION_NOTE}
             </p>
+            <p className="font-body text-body-sm text-light-on-primary/90 text-pretty">
+              {COMPANY_KVAC_LISTING_NOTE}{' '}
+              <a
+                href={KVAC_ORIGINAL_NOTICE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-4"
+              >
+                Thông báo gốc KVAC TP.HCM
+              </a>
+            </p>
           </div>
 
           {/* Office Addresses */}
           <div className="md:col-span-4 flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-primary/95">
             <span className="font-label text-label-md text-light-on-primary pb-1">
-              Hệ thống văn phòng
+              Hệ thống văn phòng tư vấn
             </span>
             {OFFICE_LOCATIONS.map((office) => (
               <p key={office.id} className="flex items-start gap-1.5">
@@ -52,10 +69,10 @@ export function Footer() {
             ))}
           </div>
 
-          {/* Hotlines & Email */}
+          {/* Hotlines, Zalo, Email & Official Portals */}
           <div className="md:col-span-3 flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-primary/95">
             <span className="font-label text-label-md text-light-on-primary pb-1">
-              Liên hệ nhanh
+              Liên hệ & tra cứu chính thức
             </span>
             <p className="flex items-center gap-1.5 flex-wrap">
               <span
@@ -98,7 +115,41 @@ export function Footer() {
                 {CONTACT_EMAIL}
               </a>
             </p>
+            <p className="pt-1 flex flex-wrap gap-x-3 gap-y-1">
+              <a
+                href={ZALO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => pushGtmEvent('zalo_click', { channel: 'footer_zalo' })}
+                data-track="zalo_click"
+                className="underline underline-offset-4"
+              >
+                Zalo tư vấn
+              </a>
+              <a
+                href={KOREA_VISA_PORTAL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-4"
+              >
+                visa.go.kr
+              </a>
+              <a
+                href={KVAC_HCM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-4"
+              >
+                visaforkorea-hc.com
+              </a>
+            </p>
           </div>
+        </div>
+
+        <div className="pt-gutter-md border-t border-white/20">
+          <p className="font-body text-body-sm text-light-on-primary/95 text-pretty">
+            {PUBLIC_LEGAL_DISCLOSURE}
+          </p>
         </div>
       </div>
     </footer>
